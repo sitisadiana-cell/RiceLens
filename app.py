@@ -29,39 +29,105 @@ st.set_page_config(page_title=APP_NAME, page_icon="🌾", layout="wide")
 
 # --------------------------------------------------------------------------- #
 # Tema (CSS)
-# --------------------------------------------------------------------------- #
-GREEN, GREEN_D, GREEN_L, BG = "#2E7D32", "#1B5E20", "#E8F5E9", "#FAFBF7"
+GREEN, GREEN_D, GREEN_L, BG = "#347A48", "#174B32", "#EAF3EC", "#F6F8F5"
 st.markdown(f"""
 <style>
-.stApp {{ background: {BG}; }}
-[data-testid="stSidebar"] {{ background: {GREEN_D}; }}
-[data-testid="stSidebar"] * {{ color: #F1F8E9 !important; }}
-[data-testid="stSidebar"] hr {{ border-color: rgba(255,255,255,.2); }}
-h1, h2, h3 {{ color: {GREEN_D}; }}
-.hero {{ background: linear-gradient(120deg, {GREEN_D}, {GREEN}); color: #fff;
-        padding: 26px 30px; border-radius: 16px; margin-bottom: 18px; }}
-.hero h1 {{ color: #fff; margin: 0 0 4px 0; }}
-.hero p {{ margin: 0; opacity: .92; }}
-.card {{ background: #fff; border: 1px solid #DCE8D5; border-radius: 14px;
-        padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.04); height: 100%; }}
-.card .lbl {{ color: #5f6f5f; font-size: .85rem; }}
-.card .val {{ color: {GREEN_D}; font-size: 1.8rem; font-weight: 700; line-height: 1.2; }}
-.card .sub {{ color: #7a8a7a; font-size: .8rem; }}
-.result {{ background: {GREEN_L}; border-left: 6px solid {GREEN}; border-radius: 10px;
-          padding: 14px 18px; margin: 6px 0 10px 0; }}
-.result .name {{ font-size: 1.5rem; font-weight: 700; color: {GREEN_D}; }}
-.notice {{ background: #FFF8E1; border-left: 6px solid #F9A825; border-radius: 10px;
-          padding: 10px 14px; font-size: .9rem; color: #5d4a00; }}
-.tag {{ display:inline-block; background:{GREEN_L}; color:{GREEN_D}; border-radius:20px;
-       padding:2px 10px; font-size:.78rem; margin-right:6px; }}
-div[data-testid="stFileUploader"] section {{ border: 2px dashed {GREEN}; background: #fff;
-       border-radius: 14px; padding: 22px; }}
-.stButton > button, .stDownloadButton > button {{ background: {GREEN}; color: #fff; border: 0;
-       border-radius: 10px; }}
-.stButton > button:hover {{ background: {GREEN_D}; color: #fff; }}
+.stApp {{ background: {BG}; color: #26352B; }}
+.block-container {{
+    max-width: 1200px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}}
+[data-testid="stSidebar"] {{
+    background: {GREEN_D};
+    border-right: 1px solid rgba(255,255,255,.08);
+}}
+[data-testid="stSidebar"] * {{ color: #F5FAF5 !important; }}
+[data-testid="stSidebar"] hr {{ border-color: rgba(255,255,255,.18); }}
+h1, h2, h3 {{ color: {GREEN_D}; letter-spacing: -0.4px; }}
+.hero {{
+    background: linear-gradient(120deg, {GREEN_D}, {GREEN});
+    color: #fff;
+    padding: 34px 32px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(23,75,50,.12);
+}}
+.hero h1 {{ color: #fff; margin: 0 0 10px 0; font-size: 2.35rem; }}
+.hero p {{ color: #EAF5EA; margin: 0; line-height: 1.7; font-size: 1rem; }}
+.card {{
+    background: #fff;
+    border: 1px solid #E3EAE2;
+    border-radius: 17px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(30,60,35,.045);
+    height: 100%;
+}}
+.card .lbl {{ color: #738075; font-size: .88rem; margin-bottom: 8px; }}
+.card .val {{ color: {GREEN_D}; font-size: 1.9rem; font-weight: 750; line-height: 1.25; }}
+.card .sub {{ color: #89958A; font-size: .8rem; margin-top: 6px; }}
+.result {{
+    background: {GREEN_L};
+    border: 1px solid #D4E8D8;
+    border-left: 6px solid {GREEN};
+    border-radius: 15px;
+    padding: 20px;
+    margin: 8px 0 16px;
+}}
+.result .name {{ font-size: 1.6rem; font-weight: 750; color: {GREEN_D}; margin: 8px 0; }}
+.notice {{
+    background: #FFF8E7;
+    border-left: 5px solid #E8B94E;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: .9rem;
+    color: #665222;
+    line-height: 1.6;
+}}
+.tag {{
+    display: inline-block;
+    background: {GREEN_L};
+    color: {GREEN_D};
+    border-radius: 24px;
+    padding: 5px 11px;
+    font-size: .8rem;
+    margin: 3px;
+}}
+div[data-testid="stFileUploader"] section {{
+    border: 2px dashed #78A984;
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+}}
+.stButton > button, .stDownloadButton > button {{
+    background: {GREEN};
+    color: #fff;
+    border: 0;
+    border-radius: 11px;
+    font-weight: 600;
+}}
+.stButton > button:hover, .stDownloadButton > button:hover {{
+    background: {GREEN_D};
+    color: #fff;
+    border: 0;
+}}
+[data-testid="stSidebar"] [data-testid="stRadio"] label {{
+    padding: 6px 9px;
+    border-radius: 9px;
+}}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
+    background: rgba(255,255,255,.12);
+}}
+@media (max-width: 768px) {{
+    .block-container {{ padding: 1rem 1rem 2rem; }}
+    .hero {{ padding: 24px 20px; border-radius: 16px; }}
+    .hero h1 {{ font-size: 1.85rem; }}
+    .hero p {{ font-size: .94rem; }}
+    .card {{ padding: 15px; }}
+    .card .val {{ font-size: 1.55rem; }}
+}}
 </style>
 """, unsafe_allow_html=True)
-
 
 # --------------------------------------------------------------------------- #
 # Pemuat data (semua aman bila file belum ada)
