@@ -194,7 +194,7 @@ def page_dashboard():
         tm = summary.get("test_metrics", {})
         rows = [{"Model": cs.upper(), "Akurasi": pct(m.get("accuracy", np.nan)),
                  "F1 macro": f"{m.get('f1_macro', np.nan):.4f}"} for cs, m in tm.items()]
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         st.caption(f"Data uji: {summary.get('n_test')} gambar yang tidak dipakai untuk pelatihan "
                    "maupun pemilihan model. Detail di menu Perbandingan Model.")
 
@@ -212,7 +212,7 @@ def show_prediction(img, probs, cs):
     col_img, col_res = st.columns([2, 3])
     with col_img:
         st.image(ImageOps.exif_transpose(img).convert("RGB"), caption="Gambar yang dianalisis",
-                 use_container_width=True)
+                 width="stretch")
     with col_res:
         st.markdown(f'<div class="result"><div class="lbl">Prediksi ({MODEL_LABEL[cs]})</div>'
                     f'<div class="name">{info["nama"]}</div>'
@@ -225,6 +225,9 @@ def show_prediction(img, probs, cs):
         st.markdown("**3 kemungkinan teratas**")
         for k in order[:3]:
             st.progress(float(probs[k]), text=f"{get_info(class_names[int(k)])['nama']} - {pct(probs[k])}")
+        st.caption("Model hanya mengenal 10 kategori dan tidak punya kelas 'bukan daun padi'. "
+                   "Foto selain daun padi tetap akan diberi salah satu kelas, kadang dengan "
+                   "keyakinan tinggi, jadi keyakinan bukan jaminan kebenaran.")
         st.markdown(f'<div class="notice">{DISCLAIMER}</div>', unsafe_allow_html=True)
 
     st.markdown("---")
@@ -320,7 +323,7 @@ def page_info():
     st.subheader("Membedakan tiga bercak yang sering tertukar")
     st.dataframe(pd.DataFrame(BANDINGKAN_BERCAK).rename(columns={
         "kategori": "Kategori", "bentuk": "Bentuk", "ukuran": "Ukuran lesi",
-        "ciri_lain": "Ciri lain"}), hide_index=True, use_container_width=True)
+        "ciri_lain": "Ciri lain"}), hide_index=True, width="stretch")
     st.caption("Sumber: " + "; ".join(BANDINGKAN_REFERENSI) + ".")
 
 
@@ -353,11 +356,11 @@ def page_compare():
     with c1:
         st.subheader("Data uji")
         if t_test is not None:
-            st.dataframe(t_test.style.format("{:.4f}"), use_container_width=True)
+            st.dataframe(t_test.style.format("{:.4f}"), width="stretch")
     with c2:
         st.subheader("Data validasi")
         if t_val is not None:
-            st.dataframe(t_val.style.format("{:.4f}"), use_container_width=True)
+            st.dataframe(t_val.style.format("{:.4f}"), width="stretch")
     sel = summary.get("selected_model_by_validation")
     if sel:
         st.info(f"Model default aplikasi: **{sel.upper()}**, dipilih berdasarkan data validasi "
@@ -395,7 +398,7 @@ def page_compare():
         for col, (fn, cap) in zip(cols, files[i:i + 2]):
             p = RESULTS_DIR / fn
             if p.exists():
-                col.image(str(p), caption=cap, use_container_width=True)
+                col.image(str(p), caption=cap, width="stretch")
                 shown = True
     if not shown:
         st.info("Gambar hasil belum ada di folder results.")
@@ -404,7 +407,7 @@ def page_compare():
         p = RESULTS_DIR / f"classification_report_{cs}.csv"
         if p.exists():
             with st.expander(f"Laporan per kelas - {cs.upper()}"):
-                st.dataframe(pd.read_csv(p, index_col=0), use_container_width=True)
+                st.dataframe(pd.read_csv(p, index_col=0), width="stretch")
 
 
 # --------------------------------------------------------------------------- #

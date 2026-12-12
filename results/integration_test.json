@@ -1,0 +1,170 @@
+{
+  "A_file": {
+    "app.py": true,
+    "disease_info.py": true,
+    "preprocessing.py": true,
+    "class_names.json": true,
+    "dataset_split.csv": true,
+    "results/summary.json": true,
+    "models/model_rgb.keras": true,
+    "models/model_hsv.keras": true,
+    "assets/logo.png": true,
+    "jumlah_kelas_model_rgb_cocok": true,
+    "jumlah_kelas_model_hsv_cocok": true
+  },
+  "B_akurasi_jalur_aplikasi": {
+    "rgb": {
+      "n": 976,
+      "akurasi_aplikasi": 0.7971311475409836,
+      "akurasi_notebook05": 0.7971311475409836,
+      "selisih": 0.0
+    },
+    "hsv": {
+      "n": 976,
+      "akurasi_aplikasi": 0.8145491803278688,
+      "akurasi_notebook05": 0.8145491803278688,
+      "selisih": 0.0
+    }
+  },
+  "C_kasus_tepi": [
+    {
+      "kasus": "grayscale (mode L)",
+      "model": "rgb",
+      "valid": true,
+      "prediksi": "Healthy",
+      "keyakinan": 0.9212871789932251,
+      "detik": 0.146
+    },
+    {
+      "kasus": "grayscale (mode L)",
+      "model": "hsv",
+      "valid": true,
+      "prediksi": "narrow_brown_spot",
+      "keyakinan": 0.6512264013290405,
+      "detik": 0.117
+    },
+    {
+      "kasus": "PNG transparan (RGBA)",
+      "model": "rgb",
+      "valid": true,
+      "prediksi": "brown_spot",
+      "keyakinan": 0.5042533874511719,
+      "detik": 0.089
+    },
+    {
+      "kasus": "PNG transparan (RGBA)",
+      "model": "hsv",
+      "valid": true,
+      "prediksi": "Healthy",
+      "keyakinan": 0.3964453637599945,
+      "detik": 0.192
+    },
+    {
+      "kasus": "palet (mode P)",
+      "model": "rgb",
+      "valid": true,
+      "prediksi": "brown_spot",
+      "keyakinan": 0.5214084982872009,
+      "detik": 0.084
+    },
+    {
+      "kasus": "palet (mode P)",
+      "model": "hsv",
+      "valid": true,
+      "prediksi": "Healthy",
+      "keyakinan": 0.4007514417171478,
+      "detik": 0.143
+    },
+    {
+      "kasus": "sangat kecil 16x16",
+      "model": "rgb",
+      "valid": true,
+      "prediksi": "narrow_brown_spot",
+      "keyakinan": 0.9590191841125488,
+      "detik": 0.097
+    },
+    {
+      "kasus": "sangat kecil 16x16",
+      "model": "hsv",
+      "valid": true,
+      "prediksi": "tungro",
+      "keyakinan": 0.9077516198158264,
+      "detik": 0.091
+    },
+    {
+      "kasus": "sangat besar 4000x3000",
+      "model": "rgb",
+      "valid": true,
+      "prediksi": "rice_hispa",
+      "keyakinan": 0.9910751581192017,
+      "detik": 0.165
+    },
+    {
+      "kasus": "sangat besar 4000x3000",
+      "model": "hsv",
+      "valid": true,
+      "prediksi": "sheath_blight",
+      "keyakinan": 0.6940755248069763,
+      "detik": 0.224
+    },
+    {
+      "kasus": "bukan daun: putih polos",
+      "model": "rgb",
+      "valid": true,
+      "prediksi": "narrow_brown_spot",
+      "keyakinan": 0.5337041616439819,
+      "detik": 0.091
+    },
+    {
+      "kasus": "bukan daun: putih polos",
+      "model": "hsv",
+      "valid": true,
+      "prediksi": "narrow_brown_spot",
+      "keyakinan": 0.43063077330589294,
+      "detik": 0.081
+    },
+    {
+      "kasus": "bukan daun: hitam polos",
+      "model": "rgb",
+      "valid": true,
+      "prediksi": "leaf_blast",
+      "keyakinan": 0.1873791515827179,
+      "detik": 0.142
+    },
+    {
+      "kasus": "bukan daun: hitam polos",
+      "model": "hsv",
+      "valid": true,
+      "prediksi": "rice_hispa",
+      "keyakinan": 0.8798783421516418,
+      "detik": 0.107
+    },
+    {
+      "kasus": "bukan daun: noise acak",
+      "model": "rgb",
+      "valid": true,
+      "prediksi": "brown_spot",
+      "keyakinan": 0.5042533874511719,
+      "detik": 0.097
+    },
+    {
+      "kasus": "bukan daun: noise acak",
+      "model": "hsv",
+      "valid": true,
+      "prediksi": "Healthy",
+      "keyakinan": 0.3964453637599945,
+      "detik": 0.109
+    },
+    {
+      "kasus": "file rusak",
+      "ditolak": true
+    }
+  ],
+  "D_halaman": {
+    "Dashboard": "OK",
+    "Identifikasi Penyakit": "OK",
+    "Informasi Penyakit": "OK",
+    "Perbandingan Model": "OK",
+    "Tentang Aplikasi": "OK"
+  }
+}
