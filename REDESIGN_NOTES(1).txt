@@ -1,0 +1,25 @@
+RICELENS - REDESAIN ANTARMUKA
+
+Perubahan:
+- Cover layar penuh dengan 6 foto sawah yang berganti otomatis setiap 3 detik.
+- Logo baru berbentuk lingkaran dengan padi dan kaca pembesar.
+- Palet emerald, forest green, sage, ivory, dan champagne gold.
+- Tipografi DM Sans dan Manrope, kartu dengan hover, transisi, dan layout responsif.
+- Dashboard, identifikasi, informasi penyakit, perbandingan model, dan tentang aplikasi memakai gaya visual baru.
+- Tidak ada akun, login, atau profil pengguna.
+
+Fungsi inti yang dipertahankan:
+- Prediksi CNN RGB dan HSV.
+- Upload gambar dan kamera.
+- Informasi 10 kelas penyakit/hama dan sehat.
+- Evaluasi model, grafik, matriks konfusi, serta unduh laporan PDF.
+- Data dan model asli dalam folder project.
+
+Menjalankan:
+1. Buka folder RiceLens di VS Code.
+2. Pastikan dependensi dari requirements.txt sudah terpasang di environment.
+3. Jalankan: streamlit run app.py
+
+Catatan:
+- Foto cover merupakan aset lokal di assets/, tidak memerlukan unduhan saat aplikasi dibuka.
+- Animasi slideshow menggunakan CSS sehingga pergantian foto tidak menambah beban JavaScript.

@@ -1,0 +1,23 @@
+
+# Virtual Environment
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Dataset
+dataset/*
+!dataset/.gitkeep
+
+# Model dan cache berukuran besar
+cache_128x128.npz
+
+# Environment Variables
+.env
+
+# File embedding eksperimental berukuran besar (tidak diperlukan saat aplikasi berjalan)
+embeddings.npy

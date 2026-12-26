@@ -1,0 +1,16 @@
+RICELENS - CARA MENJALANKAN (WINDOWS)
+
+Buka folder RiceLens di VS Code, lalu pastikan terminal berada di folder yang sama dengan app.py.
+
+Jalankan satu per satu:
+
+1) Buat virtual environment (lewati jika .venv sudah ada dan berfungsi):
+& "$env:USERPROFILE\.local\bin\uv.exe" venv --python 3.12 .venv
+
+2) Pasang library:
+& "$env:USERPROFILE\.local\bin\uv.exe" pip install --python .\.venv\Scripts\python.exe -r requirements.txt
+
+3) Jalankan aplikasi:
+.\.venv\Scripts\python.exe -m streamlit run app.py
+
+Buka alamat localhost yang ditampilkan terminal. Jalankan app.py, bukan file alternatif.

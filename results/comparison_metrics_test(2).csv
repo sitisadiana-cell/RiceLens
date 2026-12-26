@@ -1,0 +1,3 @@
+,accuracy,precision_macro,recall_macro,f1_macro,precision_weighted,recall_weighted,f1_weighted
+RGB,0.797131,0.794783,0.786256,0.78206,0.797069,0.797131,0.790433
+HSV,0.814549,0.803036,0.80359,0.797423,0.808264,0.814549,0.806104

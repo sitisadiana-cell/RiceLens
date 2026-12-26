@@ -1,0 +1,25 @@
+{
+  "color_space": "rgb",
+  "config": {
+    "seed": 42,
+    "epochs": 60,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "early_stopping_patience": 12,
+    "reduce_lr_factor": 0.5,
+    "reduce_lr_patience": 4,
+    "min_learning_rate": 1e-05,
+    "img_size": [
+      128,
+      128
+    ]
+  },
+  "tensorflow": "2.21.0",
+  "num_parameters": 111722,
+  "epochs_run": 60,
+  "best_epoch": 50,
+  "best_val_loss": 0.5051936507225037,
+  "val_accuracy_at_best": 0.784518837928772,
+  "train_accuracy_at_best": 0.8120945692062378,
+  "train_seconds": 486.8
+}
